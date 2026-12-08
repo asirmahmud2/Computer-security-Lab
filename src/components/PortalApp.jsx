@@ -1,13 +1,15 @@
+"use client";
+
 import { useState, useEffect } from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import BookGrid from "./components/BookGrid";
-import AddBookSection from "./components/AddBookSection";
-import SecurityConcepts from "./components/SecurityConcepts";
-import AuthModal from "./components/AuthModal";
+import Navbar from "./Navbar";
+import Hero from "./Hero";
+import BookGrid from "./BookGrid";
+import AddBookSection from "./AddBookSection";
+import SecurityConcepts from "./SecurityConcepts";
+import AuthModal from "./AuthModal";
 import { FiInfo, FiX } from "react-icons/fi";
 
-export default function App() {
+export default function PortalApp() {
   const [mode, setMode] = useState("vulnerable");
   const [user, setUser] = useState(null);
   const [books, setBooks] = useState([]);

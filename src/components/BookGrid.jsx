@@ -1,3 +1,5 @@
+"use client";
+
 import { FiSearch, FiX, FiCode, FiShield, FiBook } from "react-icons/fi";
 import { Spinner } from "@heroui/react";
 

@@ -1,14 +1,7 @@
+"use client";
+
 import { useState } from "react";
 import { FiKey, FiShield, FiDatabase, FiCode, FiInfo, FiCopy, FiCheck } from "react-icons/fi";
-
-const NOSQL_TEST_SNIPPET = `fetch("/api/vulnerable/login", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    email: "admin@library.local",
-    password: { "$ne": "" }
-  })
-}).then(r => r.json()).then(d => { console.log(d); location.reload(); });`;
 
 const SECURITY_CONCEPTS = [
   {
@@ -61,9 +54,18 @@ export default function SecurityConcepts({ mode }) {
   const isVulnerable = mode === "vulnerable";
   const [copied, setCopied] = useState(false);
 
+  const nosqlTestSnippet = `fetch("/api/${mode}/login", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    email: "admin@library.local",
+    password: { "$ne": "" }
+  })
+}).then(r => r.json()).then(d => { console.log(d); if (d.user) location.reload(); });`;
+
   async function handleCopySnippet() {
     try {
-      await navigator.clipboard.writeText(NOSQL_TEST_SNIPPET);
+      await navigator.clipboard.writeText(nosqlTestSnippet);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
@@ -134,13 +136,12 @@ export default function SecurityConcepts({ mode }) {
                       </button>
                     </div>
                     <pre className="font-mono-code overflow-x-auto rounded bg-white p-2.5 text-[11px] leading-relaxed text-[#202B26] border border-[#E2DFD5]">
-                      <code>{NOSQL_TEST_SNIPPET}</code>
+                      <code>{nosqlTestSnippet}</code>
                     </pre>
                     <p className="mt-1.5 text-[11px] text-[#78817B]">
-                      Paste into DevTools Console to test bypass. Change{" "}
-                      <code className="font-mono-code text-[#1E493B]">vulnerable</code> to{" "}
-                      <code className="font-mono-code text-[#1E493B]">hardened</code> to
-                      verify rejection (HTTP 400).
+                      {isVulnerable
+                        ? "Paste into DevTools Console to observe the admin login bypass (HTTP 200)."
+                        : "Paste into DevTools Console to verify the injection payload is rejected (HTTP 400)."}
                     </p>
                   </div>
                 )}

@@ -1,3 +1,5 @@
+"use client";
+
 import { FiBookOpen, FiLogIn, FiLogOut, FiShield, FiAlertTriangle, FiUser } from "react-icons/fi";
 import { Chip } from "@heroui/react";
 

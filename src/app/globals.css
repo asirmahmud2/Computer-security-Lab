@@ -2,7 +2,7 @@
 @import "@heroui/styles";
 @plugin "daisyui";
 
-@source "../node_modules/@heroui/react/dist";
+@source "../../node_modules/@heroui/react/dist";
 
 @plugin "daisyui/theme" {
   name: "library";

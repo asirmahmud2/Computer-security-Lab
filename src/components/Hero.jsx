@@ -1,3 +1,5 @@
+"use client";
+
 import { FiArrowDown, FiLock, FiUnlock } from "react-icons/fi";
 import { Separator } from "@heroui/react";
 

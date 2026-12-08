@@ -1,19 +1,28 @@
 {
   "name": "secure-library-portal",
   "version": "1.0.0",
-  "description": "Computer Security Lab: Vulnerable vs. Hardened Library Portal",
-  "main": "server/server.js",
+  "description": "Computer Security Lab: Vulnerable vs. Hardened Library Portal (Next.js + Express)",
   "scripts": {
-    "start": "node server/server.js",
-    "seed": "node server/seed.js",
-    "build": "npm --prefix client run build",
-    "install:all": "npm install && npm --prefix client install"
+    "dev": "node server/server.js",
+    "build": "next build",
+    "start": "node server/server.js --prod"
   },
   "dependencies": {
+    "@heroui/react": "^3.2.8",
+    "@heroui/styles": "^3.2.8",
     "bcrypt": "^6.0.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "express-session": "^1.18.1",
-    "mongodb": "^6.15.0"
+    "mongodb": "^6.15.0",
+    "next": "^16.5.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.1.0"
   }
 }

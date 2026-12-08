@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { FiX, FiLock, FiUserPlus, FiShield, FiAlertCircle, FiCheckCircle } from "react-icons/fi";
 

@@ -1,5 +1,16 @@
+const dns = require("dns");
 const { MongoClient } = require("mongodb");
 require("dotenv").config();
+
+// On some Windows networks/hotspots, Node.js defaults DNS to 127.0.0.1,
+// which causes mongodb+srv:// lookups to fail with querySrv ECONNREFUSED.
+const currentDnsServers = dns.getServers();
+if (
+  currentDnsServers.length === 0 ||
+  currentDnsServers.every((ip) => ip === "127.0.0.1" || ip === "::1")
+) {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
 
 // Single shared MongoDB client and database reference for the entire application.
 // Both Vulnerable and Hardened modes use this same database connection.
